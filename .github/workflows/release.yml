@@ -1,0 +1,59 @@
+name: release
+
+# Tooling-only Windows download. The game is built later on the player's PC
+# from their own ROM and WSC boot ROM, so this job never sees game data.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64 zip
+
+      - name: Build Windows launcher
+        run: |
+          set -euo pipefail
+          cd launcher
+          x86_64-w64-mingw32-windres launcher.rc -O coff -o launcher.res
+          x86_64-w64-mingw32-gcc -O2 -municode -mwindows launcher.c launcher.res \
+            -lcomctl32 -lcomdlg32 -lshell32 \
+            -o "../Digimon Battle Spirit Recomp.exe"
+          file "../Digimon Battle Spirit Recomp.exe"
+
+      - name: Assemble tooling zip
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+          else
+            ver="$(tr -d '[:space:]' < VERSION)"
+          fi
+          bash scripts/make_win_release.sh "$ver"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-kit
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.zip.sha256 \
+            --title "Digimon Battle Spirit Recomp $GITHUB_REF_NAME" \
+            --notes-file docs/RELEASE_NOTES.md

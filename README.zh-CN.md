@@ -14,6 +14,10 @@
 - **BIOS：** 官方 WSC boot ROM（测试用 MD5 `880893bd5a7d53fff826bd76a83d566e`，仅供自检，勿传播）
 - 仅使用你合法获得的备份
 
+## Windows 下载
+
+从 [Releases](https://github.com/aoxzh/digimon-battle-spirit-recomp/releases/latest) 下载 **DigimonBattleSpiritRecomp-win64-0.1.0.zip**，解压到可写目录（不要放在 `Program Files`），运行 **`Digimon Battle Spirit Recomp.exe`**。首次启动会要求选择 4 MiB Japan/Korea `.wsc` 与官方 8 KiB WSC boot ROM，然后在本机编译。压缩包不含游戏、BIOS、存档或已 lift 的游戏 C。未签名 exe 可能触发 SmartScreen，选 *More info → Run anyway*。本机需要 Python 3（`pip install -r requirements.txt`）、CMake ≥ 3.20 和 C++ 编译器。
+
 ## 快速开始
 
 ```bash
@@ -22,7 +26,7 @@ cmake -S port -B port/build -DCMAKE_BUILD_TYPE=Release && cmake --build port/bui
 ./run_macos.sh /path/to/game.wsc /path/to/bios.rom
 ```
 
-Windows 请使用 `launcher/` 下的首次启动器（会索要 ROM 与 BIOS，并带仓库与 X 链接的 About）。详情见 [docs/BUILDING.md](docs/BUILDING.md)。
+Windows 请直接用上面的 Release 压缩包。自行编译启动器见 [docs/BUILDING.md](docs/BUILDING.md)。
 
 ## 状态
 

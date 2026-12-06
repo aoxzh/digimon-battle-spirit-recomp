@@ -9,9 +9,24 @@
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
+[![Download](https://img.shields.io/badge/download-Windows%20x64-0078D6)](https://github.com/aoxzh/digimon-battle-spirit-recomp/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-0078D6)](#getting-started)
 [![Status](https://img.shields.io/badge/status-early%20access-orange)](#status)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
+## Download for Windows
+
+1. Download **DigimonBattleSpiritRecomp-win64-0.1.0.zip** from [Releases](https://github.com/aoxzh/digimon-battle-spirit-recomp/releases/latest).
+2. Unzip the **whole** folder somewhere you can write, such as `Documents\Games`. Do not leave it in `Program Files`.
+3. Install Python 3, then `pip install -r requirements.txt` (Capstone). Install CMake ≥ 3.20 and a C++ compiler (Visual Studio Build Tools or MinGW) and make sure `cmake` and `py` or `python` are on `PATH`.
+4. Run **`Digimon Battle Spirit Recomp.exe`**. Pick your 4 MiB Japan/Korea `.wsc` (SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`) and your official 8 KiB WonderSwan Color boot ROM.
+5. The first start lifts and compiles on your PC, with a progress window. Later starts launch the game.
+
+The zip contains the launcher, the sources and scripts that build uses, docs, and `LICENSE`. It does not contain a ROM, a BIOS, a save, or lifted game code. Keep the `rom\`, `game\`, and `save\` folders it creates private.
+
+Windows SmartScreen may warn about the unsigned exe. Choose *More info → Run anyway*.
+
+To rebuild after an update, run the exe with `--rebuild` or delete `game\`. `--about` shows the repository and X links without starting the game.
 
 ## In one sentence
 
@@ -91,9 +106,9 @@ Details: [docs/BUILDING.md](docs/BUILDING.md).
 
 ### Windows first-run launcher
 
-Build `launcher/launcher.c` (see [docs/BUILDING.md](docs/BUILDING.md#windows-launcher)). On first start it asks for your `.wsc` and boot ROM, runs lift + CMake, then starts the game. **About** links to this repository and [@aoxzh](https://x.com/aoxzh).
+Use the [Windows download](#download-for-windows). The exe asks for your `.wsc` and boot ROM, runs lift + CMake, then starts the game. **About** links to this repository and [@aoxzh](https://x.com/aoxzh).
 
-Windows SmartScreen may warn about an unsigned build — *More info → Run anyway*.
+To compile the launcher yourself, see [docs/BUILDING.md](docs/BUILDING.md#windows-launcher). Tagged releases build it with MinGW in [`.github/workflows/release.yml`](.github/workflows/release.yml).
 
 ### Android
 
@@ -143,6 +158,6 @@ Unofficial fan project, not affiliated with or endorsed by Bandai Namco, Bandai,
 | `port/tools/lift.py` | V30MZ static lifter |
 | `port/platforms/desktop/` | SDL2 / null desktop host |
 | `port/android/` | Gradle / NDK app |
-| `launcher/` | Windows first-run launcher sources |
+| `launcher/` | Windows first-run launcher sources (`Digimon Battle Spirit Recomp.exe` is built for [Releases](https://github.com/aoxzh/digimon-battle-spirit-recomp/releases/latest)) |
 | `docs/` | Building and notes |
 | `media/icon.png` | Original project icon |

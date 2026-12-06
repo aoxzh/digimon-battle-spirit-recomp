@@ -45,6 +45,8 @@ x86_64-w64-mingw32-clang -O2 -municode -mwindows launcher.c launcher.res \
 
 Place the exe next to the repository root layout (`port/`, `scripts/`, `VERSION`). On first start it asks for ROM and BIOS.
 
+GitHub Releases already ship this exe inside `DigimonBattleSpiritRecomp-win64-<version>.zip` (launcher, sources, docs, `LICENSE`; no ROM or BIOS). The zip is built by [`.github/workflows/release.yml`](../.github/workflows/release.yml) on `v*` tags.
+
 Pass `--about` to show the repository and X links without starting the game.
 
 ## Android

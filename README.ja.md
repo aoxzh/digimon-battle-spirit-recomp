@@ -13,6 +13,10 @@ WonderSwan Color『デジモンテイマーズ バトルスピリット』の **
 - Japan/Korea (En,Ja) **4 MiB** — SHA-1 `757e92177385a14d979227edee1cb544b4c56bd6`
 - Ver.1.5 (Japan) 8 MiB は後日対応予定
 
+## Windows 版のダウンロード
+
+[Releases](https://github.com/aoxzh/digimon-battle-spirit-recomp/releases/latest) の **DigimonBattleSpiritRecomp-win64-0.1.0.zip** を、書き込める場所（`Program Files` 以外）に解凍し、**`Digimon Battle Spirit Recomp.exe`** を実行します。初回は 4 MiB の Japan/Korea `.wsc` と公式 8 KiB WSC ブート ROM を選び、その PC 上でビルドします。zip にゲーム、BIOS、セーブ、lift 済みのゲーム C は入っていません。未署名のため SmartScreen が出たら *More info → Run anyway* を選んでください。Python 3（`pip install -r requirements.txt`）、CMake 3.20 以上、C++ コンパイラが必要です。
+
 ## ビルド
 
 ```bash
@@ -21,7 +25,7 @@ cmake -S port -B port/build -DCMAKE_BUILD_TYPE=Release && cmake --build port/bui
 ./run_macos.sh /path/to/game.wsc /path/to/bios.rom
 ```
 
-詳細は [docs/BUILDING.md](docs/BUILDING.md)。Windows は `launcher/` の初回起動ランチャーを参照。
+詳細は [docs/BUILDING.md](docs/BUILDING.md)。Windows の実行ファイルは上記 Release に含まれます。
 
 ## 免責
 
