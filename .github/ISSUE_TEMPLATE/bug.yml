@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a problem with the recomp (never attach ROM/BIOS/game data)
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach** `.wsc`, BIOS/boot ROM, saves, lifted `gen_*.c`, APKs that contain the game, or other copyrighted material.
+  - type: input
+    id: version
+    attributes:
+      label: Port version / commit
+      placeholder: "0.1.0 or commit SHA"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [Windows, macOS, Linux, Android]
+    validations:
+      required: true
+  - type: input
+    id: dump
+    attributes:
+      label: Dump identity (size / SHA-1 only — no files)
+      description: Supported first dump is 4194304 bytes, SHA-1 757e92177385a14d979227edee1cb544b4c56bd6
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true

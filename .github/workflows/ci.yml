@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake g++ ninja-build
+      - name: Configure (stub registry, no game data)
+        run: cmake -S port -B port/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Build selftest + desktop (null backend OK)
+        run: cmake --build port/build
+      - name: Run HAL selftest without ROM
+        run: ./port/build/wsc_selftest
+
+  lift-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Capstone
+        run: python -m pip install -r requirements.txt
+      - name: Compile-check lift.py
+        run: python -m py_compile port/tools/lift.py scripts/first_run.py
+
+  guard-no-game-data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse ROM/BIOS/generated game C in the tree
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -E '(^|/)(roms?|bios)/|\.wsc$|bios\.rom$|boot\.rom$|gen_blocks\.c$|gen_registry\.c$' ; then
+            echo "Game data or lifted game C must not be tracked" >&2
+            exit 1
+          fi
+          echo "ok: no game data paths tracked"

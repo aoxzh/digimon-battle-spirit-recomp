@@ -1,0 +1,65 @@
+# Game data, BIOS, saves — never commit.
+roms/
+rom/
+bios/
+nvram/
+rundir/
+rundir2/
+mame_ref/
+mame_fine/
+rom_extract/
+*.wsc
+*.wss
+*.ws
+*.zip
+*.7z
+*.rar
+*.sav
+*.sram
+boot.rom
+bios.rom
+**/local.properties
+
+# Lifted / ROM-derived C (regenerate locally with port/tools/lift.py).
+port/src/game/generated/gen_blocks.c
+port/src/game/generated/gen_blocks.h
+port/src/game/generated/gen_registry.c
+# Keep the public stub:
+!port/src/game/generated/gen_registry_stub.c
+
+# Build products and tool caches.
+build*/
+port/build/
+dist/
+.kit-cache/
+__pycache__/
+*.pyc
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.dll
+*.apk
+*.aab
+.gradle/
+**/.cxx/
+**/build/
+.DS_Store
+*.log
+recomp_miss.log
+
+# Secrets / machine local
+.env
+.env.*
+*.keys
+*.pem
+*.keystore
+
+# Launcher / first_run local folders (contain or derive from game data)
+/game/
+/rom/
+/save/
+/Digimon Battle Spirit Recomp.exe
+launcher/*.res
+launcher/icon_*.png
